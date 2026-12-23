@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+node_modules/
+
+# Written by Claude Code for the running version
+**/.claude-plugin/types/

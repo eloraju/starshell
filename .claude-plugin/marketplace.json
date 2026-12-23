@@ -1,0 +1,12 @@
+{
+  "name": "starshell",
+  "description": "Personal Claude Code skills, agents and mods",
+  "owner": { "name": "eloraju" },
+  "plugins": [
+    {
+      "name": "example-plugin",
+      "source": "./example-plugin",
+      "description": "Example plugin: a /hello command and a git_current_branch tool"
+    }
+  ]
+}

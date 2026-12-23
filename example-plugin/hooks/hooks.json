@@ -1,0 +1,4 @@
+{
+  "description": "The example-plugin hooks module",
+  "modules": ["./dist/index.js"]
+}

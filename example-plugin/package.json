@@ -1,0 +1,9 @@
+{
+  "name": "example-plugin",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@starshell/shared": "workspace:*",
+    "effect": "catalog:"
+  }
+}

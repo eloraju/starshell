@@ -1,0 +1,23 @@
+{
+  "name": "starshell",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "workspaces": {
+    "packages": ["shared", "example-plugin"],
+    "catalog": {
+      "effect": "^4.2.1"
+    }
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "bun scripts/each-plugin.ts tsc -p && tsc -p .",
+    "test": "bun test && bun scripts/each-plugin.ts claude plugin test",
+    "validate": "claude plugin validate . && bun scripts/each-plugin.ts claude plugin validate",
+    "check": "bun scripts/build.ts --check && bun run typecheck && bun run test && bun run validate"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

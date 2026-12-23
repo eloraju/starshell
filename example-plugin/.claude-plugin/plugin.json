@@ -1,0 +1,6 @@
+{
+  "name": "example-plugin",
+  "version": "0.1.0",
+  "description": "Example plugin: a /hello command and a git_current_branch tool",
+  "author": { "name": "eloraju" }
+}

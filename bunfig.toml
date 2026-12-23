@@ -1,0 +1,4 @@
+[test]
+# *.spec.ts: handlers and rules, run by `bun test`.
+# *.test.ts: the built mod, run by `claude plugin test`.
+pathIgnorePatterns = ["**/*.test.ts", "**/*.test.tsx"]
