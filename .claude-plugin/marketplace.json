@@ -1,12 +1,19 @@
 {
   "name": "starshell",
   "description": "Personal Claude Code skills, agents and mods",
-  "owner": { "name": "eloraju" },
+  "owner": {
+    "name": "eloraju"
+  },
   "plugins": [
     {
       "name": "example-plugin",
       "source": "./example-plugin",
       "description": "Example plugin: a /hello command and a git_current_branch tool"
+    },
+    {
+      "name": "hud",
+      "source": "./hud",
+      "description": "Status line with the model, effort, path, a context bar that marks where auto-compaction runs, and links to the branch's pull request and issue"
     }
   ]
 }

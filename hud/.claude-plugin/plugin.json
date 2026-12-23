@@ -1,0 +1,8 @@
+{
+  "name": "hud",
+  "version": "0.1.0",
+  "description": "Status line with the model, effort, path, a context bar that marks where auto-compaction runs, and links to the branch's pull request and issue",
+  "author": {
+    "name": "eloraju"
+  }
+}

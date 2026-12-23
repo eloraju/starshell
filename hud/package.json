@@ -1,0 +1,9 @@
+{
+  "name": "hud",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@starshell/shared": "workspace:*",
+    "string-width": "catalog:"
+  }
+}
