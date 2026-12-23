@@ -7523,14 +7523,14 @@ function defineTool(tool) {
     run: (input, call) => decode(input).pipe(flatMap2((decoded) => tool.handler(decoded, call)), map4((out) => typeof out === "string" ? out : JSON.stringify(out, null, 2) ?? ""))
   };
 }
-// example-plugin/src/commands/hello.ts
+// plugins/example-plugin/src/commands/hello.ts
 var hello = {
   name: "hello",
   description: "Print a greeting: /hello [name]",
   run: (args) => `Hello, ${args.trim() || "world"}!`
 };
 
-// example-plugin/src/git/current-branch.ts
+// plugins/example-plugin/src/git/current-branch.ts
 var tool2 = defineTool({
   name: "git_current_branch",
   description: "Returns the name of the git branch checked out in the session's working folder.",
@@ -7544,10 +7544,10 @@ var tool2 = defineTool({
   })
 });
 
-// example-plugin/src/git/index.ts
+// plugins/example-plugin/src/git/index.ts
 var gitTools = [tool2];
 
-// example-plugin/src/index.ts
+// plugins/example-plugin/src/index.ts
 var TOOLS = [...gitTools];
 function register(on) {
   on("session.start", async ($, e, next) => {

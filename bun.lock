@@ -9,14 +9,14 @@
         "typescript": "^7.1.2",
       },
     },
-    "example-plugin": {
+    "plugins/example-plugin": {
       "name": "example-plugin",
       "devDependencies": {
         "@starshell/shared": "workspace:*",
         "effect": "catalog:",
       },
     },
-    "hud": {
+    "plugins/hud": {
       "name": "hud",
       "devDependencies": {
         "@starshell/shared": "workspace:*",
@@ -89,11 +89,11 @@
 
     "effect": ["effect@4.2.1", "", {}, "sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw=="],
 
-    "example-plugin": ["example-plugin@workspace:example-plugin"],
+    "example-plugin": ["example-plugin@workspace:plugins/example-plugin"],
 
     "get-east-asian-width": ["get-east-asian-width@1.7.0", "", {}, "sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q=="],
 
-    "hud": ["hud@workspace:hud"],
+    "hud": ["hud@workspace:plugins/hud"],
 
     "string-width": ["string-width@9.0.0", "", { "dependencies": { "get-east-asian-width": "^1.7.0", "strip-ansi": "^7.2.0" } }, "sha512-2MOboAIRIszVGZVPA2Zqwj0ujd0o+xAZ5y2ft4OcD4kuVQ4phZxq0Sv7YTY8yaDA2CSMXch1EWTkJw+tTJZTzA=="],
 

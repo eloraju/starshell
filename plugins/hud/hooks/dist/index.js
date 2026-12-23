@@ -1,4 +1,4 @@
-// hud/src/index.ts
+// plugins/hud/src/index.ts
 import { atom, read } from "claude-code";
 
 // shared/run.ts
@@ -32,7 +32,7 @@ function programRunner($, program) {
   };
 }
 
-// hud/src/drawn.ts
+// plugins/hud/src/drawn.ts
 var VIM_LABEL = /^-- ([A-Z ]+) --(?: · )? ?/;
 function vimMode(hint) {
   return VIM_LABEL.exec(hint)?.[1] ?? "NORMAL";
@@ -281,7 +281,7 @@ function stringWidth(input, options = {}) {
   return nonAsciiOrControlRegex.test(string) ? unicodeWidth(string, ambiguousIsNarrow) : string.length;
 }
 
-// hud/src/line.ts
+// plugins/hud/src/line.ts
 var BAR_WIDTH = 12;
 var VIM_MODES = {
   NORMAL: { label: "N", color: "1;33" },
@@ -339,7 +339,7 @@ function line(snapshot, width, vimMode = "") {
   return leftText + " ".repeat(pathStart - leftWidth) + style("0;36", path) + " ".repeat(gap) + context;
 }
 
-// hud/src/links.ts
+// plugins/hud/src/links.ts
 function issueInBranch(branch) {
   const found = /(?:^|\/)(?:issue-|gh-)?(\d+)(?:[-_]|$)/i.exec(branch)?.[1];
   return found === undefined ? undefined : Number(found);
@@ -375,7 +375,7 @@ async function findLinks(branch, gh) {
   return [...issues, ...prs];
 }
 
-// hud/src/path.ts
+// plugins/hud/src/path.ts
 async function displayPath(cwd, home, git) {
   const root = await git(["-C", cwd, "rev-parse", "--show-toplevel"]).then((out) => out.trim(), () => "");
   if (root)
@@ -383,7 +383,7 @@ async function displayPath(cwd, home, git) {
   return home && (cwd === home || cwd.startsWith(`${home}/`)) ? `~${cwd.slice(home.length)}` : cwd;
 }
 
-// hud/src/row.ts
+// plugins/hud/src/row.ts
 var SEPARATOR = " · ";
 var linksWidth = (links) => links.reduce((sum, { label }) => sum + stringWidth(label), 0) + SEPARATOR.length * Math.max(0, links.length - 1);
 function fit(links, hints, width) {
@@ -401,7 +401,7 @@ function linksRow(links, hints, width, selected) {
   return row.links.map((link, i) => `link:${i}` === selected ? style("7", drawLink(link)) : drawLink(link)).join(style("2", SEPARATOR)) + (row.hints ? " ".repeat(row.gap) + style("2", row.hints) : "");
 }
 
-// hud/src/running.ts
+// plugins/hud/src/running.ts
 function countAgents(agents) {
   return agents.filter(({ status }) => ["pending", "running", "waiting"].includes(status)).length;
 }
@@ -418,7 +418,7 @@ function countShells(hints, agents, others) {
   return tasks === undefined ? 0 : Math.max(0, Number(tasks) - agents - others);
 }
 
-// hud/src/selection.ts
+// plugins/hud/src/selection.ts
 var KEYS = ["down", "up", "left", "right", "return", "escape"];
 function itemRows(agents, shells, links) {
   const counts = [];
@@ -465,7 +465,7 @@ function itemHints(selected, isListOpen) {
   return "←/→ to select · enter to open";
 }
 
-// hud/src/index.ts
+// plugins/hud/src/index.ts
 var LINKS_FRESH_MS = 30000;
 var MARGIN = 4;
 var permissionMode = atom({ plugin: "engine", key: "mode" }, "");

@@ -6,8 +6,7 @@
   "workspaces": {
     "packages": [
       "shared",
-      "example-plugin",
-      "hud"
+      "plugins/*"
     ],
     "catalog": {
       "effect": "^4.2.1",
