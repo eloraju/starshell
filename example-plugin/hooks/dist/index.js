@@ -1,3 +1,33 @@
+// shared/run.ts
+class CommandError extends Error {
+  _tag = "CommandError";
+  reason;
+  exitCode;
+  constructor({ reason, message, exitCode }) {
+    super(message);
+    this.reason = reason;
+    this.exitCode = exitCode;
+  }
+}
+var TIMEOUT_MS = 120000;
+function programRunner($, program) {
+  return async (args) => {
+    const ran = await $.process.run([program, ...args], { timeoutMs: TIMEOUT_MS }).catch((error) => {
+      throw new CommandError({
+        reason: "stopped",
+        message: `${program} did not start, or was stopped before it ended: ${error instanceof Error ? error.message : String(error)}`
+      });
+    });
+    if (ran.exitCode !== 0) {
+      const message = ran.stderr.trim() || ran.stdout.trim() || `${program} exited with ${ran.exitCode}`;
+      throw new CommandError({ reason: "exit", message, exitCode: ran.exitCode });
+    }
+    if (ran.isStdoutTruncated) {
+      throw new CommandError({ reason: "cut", message: `the output of ${program} is too long to read whole` });
+    }
+    return ran.stdout;
+  };
+}
 // node_modules/.bun/effect@4.2.1/node_modules/effect/dist/Pipeable.js
 var pipeArguments = (self, args) => {
   let ret = self;
@@ -7463,32 +7493,14 @@ function toJsonSchemaDocument2(schema, options) {
   return toJsonSchemaDocument(document, options);
 }
 // shared/runners.ts
-class CommandError extends TaggedError2("CommandError") {
-}
-
 class Git extends Service()("starshell/Git") {
 }
 
 class Gh extends Service()("starshell/Gh") {
 }
-var TIMEOUT_MS = 120000;
 function engineRun($, program) {
-  return (args) => tryPromise2({
-    try: () => $.process.run([program, ...args], { timeoutMs: TIMEOUT_MS }),
-    catch: (error) => new CommandError({
-      reason: "stopped",
-      message: `${program} did not start, or was stopped before it ended: ${error instanceof Error ? error.message : String(error)}`
-    })
-  }).pipe(flatMap2((ran) => {
-    if (ran.exitCode !== 0) {
-      const message = ran.stderr.trim() || ran.stdout.trim() || `${program} exited with ${ran.exitCode}`;
-      return fail5(new CommandError({ reason: "exit", message, exitCode: ran.exitCode }));
-    }
-    if (ran.isStdoutTruncated) {
-      return fail5(new CommandError({ reason: "cut", message: `the output of ${program} is too long to read whole` }));
-    }
-    return succeed5(ran.stdout);
-  }));
+  const run = programRunner($, program);
+  return (args) => tryPromise2({ try: () => run(args), catch: (error) => error });
 }
 function engineRunners($) {
   return make(Git, engineRun($, "git")).pipe(add(Gh, engineRun($, "gh")));
